@@ -14,7 +14,7 @@ A `graphql-modules` module that lets the frontend browse the importer service's 
 |-------|-------------|
 | GraphQL schema | `Directory`, `ImportReturn`, one query, one mutation |
 | GraphQL resolvers | Directory listing + start-import calls, with graceful fallback if the service URL is not configured |
-| DataSource | `ImportAPI` — injected into every resolver context via declaration merging on `base-graphql`'s `DataSources` |
+| DataSource | `ImportAPI` — injected into every resolver context via declaration merging on `@elody/base-graphql`'s `DataSources` |
 
 ---
 
@@ -54,7 +54,7 @@ type ImportReturn {
 
 ## DataSource
 
-`ImportAPI` extends `AuthRESTDataSource` from `base-graphql` and targets `environment.api.fileSystemImporterServiceUrl`.
+`ImportAPI` extends `AuthRESTDataSource` from `@elody/base-graphql` and targets `environment.api.fileSystemImporterServiceUrl`.
 
 | Method | REST call | Description |
 |--------|-----------|-------------|
@@ -70,8 +70,8 @@ If `fileSystemImporterServiceUrl` is not set in the environment, resolvers short
 Unlike `mediafileModule`, this one exports the raw pieces — the consumer wires them into the `baseGraphql` config directly:
 
 ```ts
-import start, { ElodyModuleConfig } from 'base-graphql';
-import { importModule, ImportAPI } from 'import-module';
+import start, { ElodyModuleConfig } from '@elody/base-graphql';
+import { importModule, ImportAPI } from '@elody/import-module';
 
 const config: ElodyModuleConfig = {
   modules: [importModule, /* ... */],
@@ -81,7 +81,7 @@ const config: ElodyModuleConfig = {
 start({ customModuleConfig: config, /* ... */ });
 ```
 
-The module declaration-merges `ImportAPI` into `base-graphql`'s `DataSources` interface, so `dataSources.ImportAPI` is fully typed inside resolvers without extra setup.
+The module declaration-merges `ImportAPI` into `@elody/base-graphql`'s `DataSources` interface, so `dataSources.ImportAPI` is fully typed inside resolvers without extra setup.
 
 ---
 

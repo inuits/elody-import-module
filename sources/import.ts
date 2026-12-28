@@ -1,4 +1,4 @@
-import { AuthRESTDataSource } from "base-graphql";
+import { AuthRESTDataSource } from "@elody/base-graphql";
 import { extractParentDirectory } from "../parsers/directories";
 import { ImportReturn, Directory } from "../generated-types/type-defs";
 

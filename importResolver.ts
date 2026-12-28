@@ -1,5 +1,5 @@
 import { Resolvers } from "./generated-types/type-defs";
-import { ContextValue } from "base-graphql";
+import { ContextValue } from "@elody/base-graphql";
 
 export const importResolver: Resolvers<ContextValue> = {
   Query: {

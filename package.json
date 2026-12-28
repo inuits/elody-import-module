@@ -1,6 +1,6 @@
 {
-  "name": "import-module",
-  "version": "0.0.43",
+  "name": "@elody/import-module",
+  "version": "0.0.44",
   "license": "MIT",
   "main": "./importModule.ts",
   "scripts": {
@@ -16,10 +16,10 @@
     "typescript": "^5.0.0"
   },
   "peerDependencies": {
-    "base-graphql": "*"
+    "@elody/base-graphql": "*"
   },
   "devDependencies": {
-    "base-graphql": "*"
+    "@elody/base-graphql": "*"
   },
   "publishConfig": {
     "main": "./dist/importModule.js",
